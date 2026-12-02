@@ -19,7 +19,7 @@ RUN mkdir -p ${BW_APP_DATA} \
 RUN chown -R ubuntu:ubuntu /etc/ssl/certs \
     && chmod 755 /etc/ssl/certs
 
-ENV BWDC_VERSION=2026.6.1
+ENV BWDC_VERSION=2026.9.0
 # Using curl to download the CLI and placing it in usr/local/bin. Also giving the CLI executable permissions
 RUN curl -L -o /tmp/bwdc.zip "https://github.com/bitwarden/directory-connector/releases/download/v${BWDC_VERSION}/bwdc-linux-${BWDC_VERSION}.zip" \
     && unzip /tmp/bwdc.zip -d /usr/local/bin/ \
