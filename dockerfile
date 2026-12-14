@@ -1,14 +1,14 @@
 # Using Ubuntu image
 FROM ubuntu:24.04
 
-ENV DEBIAN FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 # Installing libraries and dependencies
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
 curl \
 unzip \
 libsecret-1-0 \
 libatomic1 \
-dbus-x11 --no-install-recommends \
+dbus-x11 \
 ca-certificates \
 && rm -rf /var/lib/apt/lists/*
 
